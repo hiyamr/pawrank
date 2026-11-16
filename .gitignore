@@ -1,0 +1,11 @@
+# Local credentials
+/config.php
+
+# IDE and tool settings
+/.idea/
+/.vscode/
+
+# Runtime leftovers
+*.log
+/tmp/
+sess_*

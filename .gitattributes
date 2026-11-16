@@ -1,0 +1,2 @@
+# Keep the supplied dump byte-for-byte; no line-ending conversion.
+database/*.sql -text
