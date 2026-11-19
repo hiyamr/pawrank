@@ -1,14 +1,15 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PawRank</title>
-</head>
-<body>
-    <main>
-        <h1>Poppleton Dog Show</h1>
-        <p>Welcome to PawRank.</p>
-    </main>
-</body>
-</html>
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/includes/results.php';
+
+$counts = welcome_counts(db());
+$title = 'Poppleton Dog Show';
+require __DIR__ . '/includes/header.php';
+?>
+<main>
+    <h1>Poppleton Dog Show</h1>
+    <p class="welcome">Welcome to Poppleton Dog Show! This year <strong><?= $counts['owners'] ?></strong> owners entered <strong><?= $counts['dogs'] ?></strong> dogs in <strong><?= $counts['events'] ?></strong> events!</p>
+</main>
+<?php require __DIR__ . '/includes/footer.php'; ?>
