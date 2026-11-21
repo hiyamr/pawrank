@@ -17,3 +17,28 @@ function welcome_counts(PDO $pdo): array
 
     return array_map('intval', $row);
 }
+
+// Top dogs by average score.
+//
+// Grouped by dog id because names repeat. A dog qualifies only if it entered
+// more than one distinct competition; every score row (zeros and duplicate
+// entries included) counts towards the average. Ties break on dog id.
+function top_dogs(PDO $pdo, int $limit = 10): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT d.id, d.name AS dog, b.name AS breed, AVG(e.score) AS average,
+                o.id AS owner_id, o.name AS owner, o.email
+           FROM entries e
+           JOIN dogs d   ON d.id = e.dog_id
+           JOIN breeds b ON b.id = d.breed_id
+           JOIN owners o ON o.id = d.owner_id
+          GROUP BY d.id, d.name, b.name, o.id, o.name, o.email
+         HAVING COUNT(DISTINCT e.competition_id) > 1
+          ORDER BY AVG(e.score) DESC, d.id ASC
+          LIMIT :limit'
+    );
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
