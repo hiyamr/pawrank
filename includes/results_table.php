@@ -22,8 +22,8 @@
                     <th role="rowheader" scope="row" class="col-dog"><?= e($dog['dog']) ?></th>
                     <td role="cell" class="col-breed"><?= e($dog['breed']) ?></td>
                     <td role="cell" class="col-score"><?= score($dog['average']) ?></td>
-                    <td role="cell" class="col-owner" data-label="Owner"><?= e($dog['owner']) ?></td>
-                    <td role="cell" class="col-email" data-label="Email"><?= e($dog['email']) ?></td>
+                    <td role="cell" class="col-owner" data-label="Owner"><a class="owner-link" href="owner.php?id=<?= (int) $dog['owner_id'] ?>"><?= e($dog['owner']) ?></a></td>
+                    <td role="cell" class="col-email" data-label="Email"><a class="email-link" href="<?= e(mailto($dog['email'])) ?>"><?= e($dog['email']) ?></a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

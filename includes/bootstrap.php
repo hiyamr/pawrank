@@ -31,3 +31,41 @@ function db(): PDO
     }
     return $pdo;
 }
+
+// Show a short message page (errors, not-found) and stop.
+function render_message(int $status, string $heading, string $message): never
+{
+    http_response_code($status);
+    $title = $heading;
+    require __DIR__ . '/header.php';
+    echo '<main class="wrap page"><h1>' . e($heading) . '</h1><p class="lead">' . e($message) . '</p>'
+        . '<p><a class="back" href="index.php">Back to the leaderboard</a></p></main>';
+    require __DIR__ . '/footer.php';
+    exit;
+}
+
+if (PHP_SAPI !== 'cli') {
+    // Buffer output so a failure mid-page can be replaced by a clean error page.
+    ob_start();
+
+    set_exception_handler(function (Throwable $e): void {
+        error_log('PawRank: ' . get_class($e) . ': ' . $e->getMessage());
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        render_message(
+            500,
+            'Results are unavailable',
+            'PawRank could not load the show results just now. Check that the database is running and try again.'
+        );
+    });
+
+    ini_set('session.use_strict_mode', '1');
+    session_name('pawrank_session');
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure' => !empty($_SERVER['HTTPS']),
+    ]);
+    session_start();
+}

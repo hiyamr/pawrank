@@ -42,3 +42,18 @@ function top_dogs(PDO $pdo, int $limit = 10): array
 
     return $stmt->fetchAll();
 }
+
+// The data writes UK numbers many ways: +44(0)4379 865138, (0955) 026 9515, 0372881227.
+// Show them all one way, 04379 865138; anything that is not a 0-led number is left as stored.
+function phone(string $phone): string
+{
+    $digits = preg_replace('/^\+440?/', '0', preg_replace('/[\s().-]/', '', $phone));
+
+    return preg_match('/^0\d{8,10}$/', $digits) ? substr($digits, 0, 5) . ' ' . substr($digits, 5) : $phone;
+}
+
+// mailto: target with everything but the @ percent-encoded.
+function mailto(string $email): string
+{
+    return 'mailto:' . str_replace('%40', '@', rawurlencode($email));
+}
