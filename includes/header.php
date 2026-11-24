@@ -6,4 +6,4 @@
     <title><?= e($title) ?> | PawRank</title>
 </head>
 <body>
-<header><a href="index.php">PawRank</a></header>
+<header><a href="index.php">PawRank</a> <a href="search.php">Search</a></header>
