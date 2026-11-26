@@ -32,6 +32,23 @@ function db(): PDO
     return $pdo;
 }
 
+// Username of the signed-in user, or null for a visitor.
+function current_user(): ?string
+{
+    return $_SESSION['user'] ?? null;
+}
+
+function csrf_token(): string
+{
+    return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+}
+
+function csrf_valid(): bool
+{
+    $sent = $_POST['csrf'] ?? '';
+    return is_string($sent) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
+}
+
 // Show a short message page (errors, not-found) and stop.
 function render_message(int $status, string $heading, string $message): never
 {

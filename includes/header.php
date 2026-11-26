@@ -1,9 +1,42 @@
+<?php
+// Shared page top. Expects $title; optional $pageScripts (extra script files for this page).
+$navUser = current_user();
+// This file shares variables with the page that includes it, so its own are prefixed.
+$navScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
+$navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current="page"' : '';
+?>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a3035">
+    <meta name="color-scheme" content="dark">
     <title><?= e($title) ?> | PawRank</title>
+    <?php foreach ($pageScripts ?? [] as $navSrc): ?>
+        <script src="<?= e($navSrc) ?>" defer></script>
+    <?php endforeach; ?>
 </head>
-<body>
-<header><a href="index.php">PawRank</a> <a href="search.php">Search</a></header>
+<body class="on-stage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap"><div class="bar">
+        <a class="brand" href="index.php" translate="no">
+            PawRank
+        </a>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-link" href="index.php"<?= $navCurrent('index.php') ?>>Leaderboard</a>
+            <a class="nav-link" href="search.php"<?= $navCurrent('search.php') ?>>Search</a>
+            <?php if ($navUser !== null): ?>
+                <form class="account" method="post" action="logout.php">
+                    <span class="who">Signed in as <strong><?= e($navUser) ?></strong></span>
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+                    <button class="nav-link" type="submit">Sign out</button>
+                </form>
+            <?php else: ?>
+                <a class="nav-link" href="login.php"<?= $navCurrent('login.php') ?>>Sign in</a>
+            <?php endif; ?>
+        </nav>
+    </div></div>
+</header>
+<div id="main">
