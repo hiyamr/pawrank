@@ -209,7 +209,7 @@ require __DIR__ . '/includes/header.php';
                         <tbody role="rowgroup">
                             <?php foreach ($dogs as $dog): ?>
                                 <tr role="row">
-                                    <th role="rowheader" scope="row" class="col-dog"><span class="dog-name"><?= e($dog['dog']) ?></span></th>
+                                    <th role="rowheader" scope="row" class="col-dog"><span class="dog-name"><?= dog_img($dog['breed']) ?><?= e($dog['dog']) ?></span></th>
                                     <td role="cell" class="col-breed"><?= e($dog['breed']) ?></td>
                                     <td role="cell" class="col-entered" data-label="Entered"><?php if ((int) $dog['competitions'] === 0): ?><span class="dash" aria-hidden="true"></span><span class="vh">None</span><?php else: ?><?= (int) $dog['competitions'] ?><?php endif; ?></td>
                                     <td role="cell" class="col-score"><?php if ($dog['average'] === null): ?><span class="dash" aria-hidden="true"></span><span class="vh">No score</span><?php else: ?><?= score($dog['average']) ?><?php endif; ?></td>

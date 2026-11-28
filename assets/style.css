@@ -1,0 +1,529 @@
+/* Layout and components shared by every page: header, tables, forms, the dog finder.
+   stage.css, loaded after this file, adds the display type and the stage itself.
+   Rosettes use UK show colours (1st red, 2nd blue, 3rd yellow, 4th green). */
+
+@font-face {
+    font-family: "Public Sans";
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("fonts/public-sans-latin.woff2") format("woff2");
+}
+
+:root {
+    --paper: #0a3035;          /* the backdrop */
+    --field: #0e3d43;
+    --field-focus: #124a50;
+    --ink: #f6f1e6;
+    --ink-2: #c5d6cf;
+    --muted: #a3bbb3;
+    --rule: rgb(246 241 230 / 0.2);
+    --gold: #ffe9a8;
+    --beam: 126 236 208;       /* spotlight */
+    --boards: #dfa869;         /* stage floor */
+    --pit: #47243a;            /* stage front */
+
+    --first: #c9283a;
+    --second: #1f4a94;
+    --third: #e2ae1c;
+    --fourth: #2b7a4b;
+
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --sans: "Public Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --fast: 140ms;
+    --gutter: clamp(16px, 4vw, 32px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #4f7d7a var(--paper);
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--sans);
+    caret-color: var(--first);
+    accent-color: var(--ink);
+    -webkit-tap-highlight-color: rgb(27 24 21 / 0.12);
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+#main { flex: 1; scroll-margin-top: 16px; }
+
+.wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+h1, h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p { margin: 0 0 16px; }
+
+a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+a:hover { text-decoration-color: var(--first); text-decoration-thickness: 2px; }
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.skip {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 10;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+}
+.skip:focus { top: 8px; }
+
+/* Header */
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 24px;
+    min-height: 52px;
+    border-bottom: 1px solid var(--rule);
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font: 500 1.25rem/1 var(--display);
+    text-decoration: none;
+}
+.site-nav, .account { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0; }
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: 500 0.875rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color var(--fast) var(--ease);
+}
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--ink); }
+.nav-link:hover { text-decoration: underline; text-decoration-color: var(--first); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.who { color: var(--ink-2); font-size: 0.875rem; }
+.who strong { color: var(--ink); font-weight: 600; }
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 500 1rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.button:hover { background: #000; color: var(--paper); }
+.button:active { transform: scale(0.98); }
+
+/* Helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Every rank sits in the same box, so numbers and rosettes share one column. */
+.rank {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 45px;
+    color: var(--ink-2);
+    font: 500 1rem/1 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+.placed { color: #fff; font-weight: 600; }
+.placed img { display: block; width: 100%; height: 100%; }
+.placed span { position: absolute; inset: 0 0 auto; height: 68%; display: grid; place-items: center; }
+/* The number on the yellow rosette is dark; on the others it is white. */
+.placed-3 { color: var(--ink); }
+
+/* Top-ten table */
+.ranking { margin-top: 24px; padding-bottom: 64px; border-top: 3px double var(--ink); }
+.ranking-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 32px;
+    padding-block: 16px 12px;
+}
+.ranking h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; }
+.note { margin: 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.43; }
+.empty { margin: 0; padding-block: 24px; border-top: 1px solid var(--ink); color: var(--ink-2); font-size: 1.0625rem; }
+.table-scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0 12px; text-align: left; font-weight: 400; white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th {
+    height: 36px;
+    border-block: 1px solid var(--ink);
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+tbody th, tbody td { height: 60px; border-bottom: 1px solid var(--rule); }
+tbody tr { transition: background-color var(--fast) var(--ease); }
+tbody tr:hover { background: rgb(27 24 21 / 0.04); }
+
+.col-rank { width: 64px; }
+tbody .col-dog { font: 500 1.625rem/1 var(--display); letter-spacing: -0.015em; }
+tbody .col-breed { color: var(--ink-2); }
+.col-score { text-align: right; }
+tbody .col-score { font: 500 1.5rem/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+thead .col-owner, tbody .col-owner { padding-left: 48px; }
+
+td a { display: inline-flex; align-items: center; min-height: 44px; }
+.owner-link { font-weight: 500; }
+.email-link { color: var(--ink-2); }
+.email-link:hover { color: var(--ink); }
+
+/* Phones and tablets: each dog becomes one block, nothing scrolls sideways.
+   Line 1 name and score, line 2 breed, then labelled owner and email. */
+@media (max-width: 63.99rem) {
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    table, tbody { display: block; }
+    tbody { border-top: 1px solid var(--ink); }
+    tbody tr {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        column-gap: 12px;
+        align-items: center;
+        padding-block: 12px;
+        border-bottom: 1px solid var(--rule);
+    }
+    tbody th, tbody td { display: block; height: auto; padding: 0 !important; border: 0; white-space: normal; }
+    .col-rank { grid-area: 1 / 1 / 3 / 2; width: auto; align-self: start; }
+    tbody .col-dog { grid-area: 1 / 2; }
+    tbody .col-breed { grid-area: 2 / 2; margin-top: 4px; font-size: 0.9375rem; }
+    tbody .col-score { grid-area: 1 / 3 / 3 / 4; align-self: start; font-size: 1.75rem; line-height: 1.1; }
+    tbody .col-owner { grid-area: 3 / 2 / 4 / 4; margin-top: 4px; }
+    tbody .col-email { grid-area: 4 / 2 / 5 / 4; }
+    .col-owner, .col-email { display: flex !important; align-items: center; min-width: 0; }
+    .col-owner::before, .col-email::before { content: attr(data-label); flex: none; width: 52px; color: var(--muted); font-size: 0.8125rem; }
+    td a { min-height: 36px; overflow-wrap: anywhere; }
+    .email-link { font-size: 0.9375rem; }
+}
+
+/* Dog finder: a filter panel beside the results. Works as a plain form;
+   assets/search.js makes it update as you type and tick. */
+.js .no-js-only { display: none; }
+html:not(.js) .js-only { display: none; }
+
+.wrap.finder-page { max-width: 1360px; }
+.finder-page .lead { margin-bottom: 0; }
+.finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+
+.filters { padding-top: 16px; border-top: 3px double var(--ink); }
+.filters-search label { display: block; font-size: 0.9375rem; font-weight: 500; }
+.q-wrap { position: relative; margin-top: 8px; }
+.q-wrap svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.q-wrap input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 40px 8px 36px;
+    border: 1px solid var(--ink-2);
+    border-radius: 4px;
+    background-color: var(--field);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.q-wrap input:hover { border-color: var(--ink); }
+.q-wrap input:focus-visible { border-color: var(--ink); background-color: var(--field-focus); outline-offset: 1px; }
+.q-wrap input[aria-invalid="true"] { border-color: var(--first); }
+.q-wrap kbd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    translate: 0 -50%;
+    min-width: 22px;
+    padding: 2px 6px;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    color: var(--muted);
+    font: 500 0.75rem/1.2 var(--sans);
+    text-align: center;
+    pointer-events: none;
+}
+.q-wrap input:focus ~ kbd, .q-wrap input:not(:placeholder-shown) ~ kbd { display: none; }
+.filters .field-error { margin: 8px 0 0; }
+
+.filters-more { margin-top: 12px; }
+.filters-more summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border-block: 1px solid var(--rule);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.filters-more summary::-webkit-details-marker { display: none; }
+.filters-more summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 4px auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    rotate: 45deg;
+    transition: rotate var(--fast) var(--ease);
+}
+.filters-more[open] summary::after { rotate: 225deg; margin-bottom: -4px; }
+.filters-count {
+    min-width: 20px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 600 0.75rem/1.2 var(--sans);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.facet { min-width: 0; margin: 0; padding: 16px 0 12px; border: 0; border-bottom: 1px solid var(--rule); }
+/* Floated so the legend sits inside the fieldset's padding instead of on its top edge. */
+.facet legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; }
+.facet legend + * { clear: both; }
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    cursor: pointer;
+}
+.opt:hover .opt-name { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 0.22em; }
+.opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.opt-name { flex: 1; min-width: 0; }
+.opt-count { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.opt:has(input:checked) .opt-name { font-weight: 600; }
+.opt--empty .opt-name { color: var(--muted); }
+.opt-list { max-height: 252px; padding-right: 8px; overflow-y: auto; scrollbar-width: thin; }
+.range { display: grid; gap: 2px; }
+.range input { width: 100%; min-height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.range output { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.filters-actions { display: flex; align-items: center; gap: 20px; padding-top: 12px; }
+.reset { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+
+.results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 16px 12px;
+    border-top: 3px double var(--ink);
+}
+.results h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.15; }
+.results h2:focus { outline: 0; }
+.sort-pick { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.875rem; }
+.sort-pick select {
+    min-height: 36px;
+    padding: 4px 8px;
+    border: 1px solid var(--ink-2);
+    border-radius: 4px;
+    background-color: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 10px 0 12px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.chip:hover { background: var(--ink); color: var(--paper); }
+
+.sort-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: inherit; text-decoration: none; }
+.sort-link:hover { color: var(--ink); text-decoration: underline; }
+.sort-arrow { width: 0; height: 0; border-inline: 4px solid transparent; border-bottom: 6px solid currentColor; opacity: 0; transition: rotate var(--fast) var(--ease); }
+th[aria-sort="ascending"] .sort-arrow { opacity: 1; }
+th[aria-sort="descending"] .sort-arrow { opacity: 1; rotate: 180deg; }
+th[aria-sort="ascending"] .sort-link, th[aria-sort="descending"] .sort-link { color: var(--ink); font-weight: 600; }
+.col-entered .sort-link, .col-score .sort-link { flex-direction: row-reverse; }
+
+.results .table-scroll, .results .empty { transition: opacity var(--fast) var(--ease); }
+.results[aria-busy="true"] .table-scroll, .results[aria-busy="true"] .empty { opacity: 0.5; }
+/* A small cartoon of the dog's breed beside its name. */
+.dog-name { display: inline-flex; align-items: center; gap: 10px; }
+.dog-name .dog { flex: none; width: 42px; height: auto; }
+/* Tighter cells so six columns and the drawings fit beside the filter panel. */
+.search-table th, .search-table td { padding-inline: 8px; }
+.search-table .email-link { font-size: 0.875rem; }
+.search-table .col-entered { text-align: right; font-variant-numeric: tabular-nums; }
+/* The column headings stay at the top of the screen while the list scrolls under them.
+   Lines are drawn with shadows because borders do not travel with a sticky cell. */
+.search-table thead th { position: sticky; top: 0; z-index: 2; border-block: 0; background: var(--paper); box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink); }
+.search-table tbody .col-dog, .search-table tbody .col-score { font-size: 1.375rem; }
+.search-table tbody th, .search-table tbody td { height: 52px; }
+/* A dash stands in for "none" and "no score". It is drawn, not typed, so it is the same
+   size in every column and its right end sits exactly on the column's right edge, where
+   the last digit of a figure would be. */
+.dash { display: inline-block; width: 12px; height: 2px; border-radius: 1px; background: var(--muted); vertical-align: middle; }
+
+.pager { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.pager span { margin-inline: auto; color: var(--ink-2); font-size: 0.9375rem; font-variant-numeric: tabular-nums; text-align: center; }
+.button--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.button--quiet:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+@media (min-width: 64rem) {
+    .finder { grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; }
+    .filters { position: sticky; top: 16px; max-height: calc(100vh - 32px); padding-right: 8px; overflow-y: auto; scrollbar-width: thin; }
+    .filters-more { margin-top: 0; }
+    .filters-more summary { display: none; }
+    .opt-list { max-height: 324px; }
+    .filters-jump { display: none; }
+}
+
+/* Each dog becomes a block whenever the results column is too narrow for six columns:
+   on phones and tablets, and on laptops where the filter panel takes its share. */
+@media (max-width: 89.99rem) {
+    .search-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .search-table, .search-table tbody { display: block; }
+    .search-table tbody { border-top: 1px solid var(--ink); }
+    .search-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+    .search-table tbody th, .search-table tbody td { display: block; height: auto; padding: 0 !important; border: 0; white-space: normal; }
+    .search-table tbody .col-dog { grid-area: 1 / 1; }
+    .search-table tbody .col-breed { grid-area: 2 / 1; margin-top: 4px; font-size: 0.9375rem; }
+    .search-table tbody .col-score { grid-area: 1 / 2 / 3 / 3; align-self: start; line-height: 1.1; }
+    .search-table tbody .col-entered { grid-area: 3 / 1 / 4 / 3; display: flex !important; align-items: center; min-height: 28px; margin-top: 4px; text-align: left; }
+    .search-table tbody .col-owner { grid-area: 4 / 1 / 5 / 3; margin-top: 0; }
+    .search-table tbody .col-email { grid-area: 5 / 1 / 6 / 3; }
+    .search-table .col-owner, .search-table .col-email { display: flex !important; align-items: center; min-width: 0; }
+    .search-table .col-entered::before, .search-table .col-owner::before, .search-table .col-email::before { content: attr(data-label); flex: none; width: 64px; color: var(--muted); font-size: 0.8125rem; }
+    .search-table td a { min-height: 36px; overflow-wrap: anywhere; }
+    .search-table .email-link { font-size: 0.9375rem; }
+}
+@media (min-width: 40rem) and (max-width: 89.99rem) {
+    /* With room to spare, a dog's details sit on one line under its name. */
+    .search-table tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .search-table tbody .col-score { grid-area: 1 / 3 / 3 / 4; }
+    .search-table tbody .col-entered { grid-area: 3 / 1 / 4 / 4; }
+    .search-table tbody .col-owner { grid-area: 4 / 1 / 5 / 2; }
+    .search-table tbody .col-email { grid-area: 4 / 2 / 5 / 4; }
+}
+
+/* Owner, account and message pages */
+.page { padding-block: clamp(24px, 5vw, 48px) 64px; }
+.page h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.lead { max-width: 34rem; color: var(--ink-2); font-size: 1.0625rem; }
+.page h1 + .lead, .page h1 + .notice, .page h1 + .alert, .page h1 + .card { margin-top: 16px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; }
+
+.profile-head { margin-bottom: 24px; }
+.profile-head p { margin: 8px 0 0; color: var(--ink-2); font-size: 1.0625rem; }
+.details { margin: 0; max-width: 36rem; border-top: 3px double var(--ink); }
+.details > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.details dt { color: var(--muted); font-size: 0.875rem; line-height: 1.75rem; }
+.details dd { margin: 0; font-size: 1.0625rem; line-height: 1.75rem; overflow-wrap: anywhere; }
+address { font-style: normal; }
+.profile-actions { margin: 24px 0 0; }
+
+.account-main > * { max-width: 26rem; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 500; }
+.hint { margin: 2px 0 0; color: var(--muted); font-size: 0.875rem; }
+.field input {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--ink-2);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.field input:hover { border-color: var(--ink); }
+.field input:focus-visible { border-color: var(--ink); background: var(--field-focus); outline-offset: 1px; }
+.has-error input { border-color: var(--first); }
+.field-error { margin: 8px 0 0; color: #ff9ea8; font-size: 0.9375rem; font-weight: 500; }
+.alert, .notice { margin-bottom: 16px; padding: 12px 16px; border: 1px solid; border-radius: 4px; }
+.alert { border-color: #e2606d; background: rgb(201 40 58 / 0.16); color: #ffd9dc; }
+.notice { border-color: #5fb884; background: rgb(43 122 75 / 0.2); color: #d9f2e1; }
+.switch { margin: 20px 0 0; color: var(--ink-2); }
+.switch a { font-weight: 500; }
+
+
+@media (max-width: 26rem) {
+    .details > div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Finder on small screens: the jump-to-results button only helps while the panel is open, and "/" needs a keyboard. */
+@media (max-width: 63.99rem) {
+    .filters-more:not([open]) ~ .filters-actions .filters-jump, .q-wrap kbd { display: none; }
+}
+.search-table thead .col-owner, .search-table tbody .col-owner { padding-left: 28px; }

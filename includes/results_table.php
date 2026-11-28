@@ -18,7 +18,7 @@
         <tbody role="rowgroup">
             <?php foreach ($dogs as $i => $dog): ?>
                 <tr role="row" class="reveal" style="--i: <?= $i ?>">
-                    <td role="cell" class="col-rank"><?= $i + 1 ?></td>
+                    <td role="cell" class="col-rank"><?= rank_badge($i + 1) ?></td>
                     <th role="rowheader" scope="row" class="col-dog"><?= e($dog['dog']) ?></th>
                     <td role="cell" class="col-breed"><?= e($dog['breed']) ?></td>
                     <td role="cell" class="col-score"><?= score($dog['average']) ?></td>

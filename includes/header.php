@@ -13,6 +13,11 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
     <meta name="theme-color" content="#0a3035">
     <meta name="color-scheme" content="dark">
     <title><?= e($title) ?> | PawRank</title>
+    <link rel="icon" href="assets/rosette.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/stage.css">
     <?php foreach ($pageScripts ?? [] as $navSrc): ?>
         <script src="<?= e($navSrc) ?>" defer></script>
     <?php endforeach; ?>
@@ -22,7 +27,7 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
 <header class="site-header">
     <div class="wrap"><div class="bar">
         <a class="brand" href="index.php" translate="no">
-            PawRank
+            <img src="assets/rosette.svg" alt="" width="20" height="25">PawRank
         </a>
         <nav class="site-nav" aria-label="Main">
             <a class="nav-link" href="index.php"<?= $navCurrent('index.php') ?>>Leaderboard</a>
