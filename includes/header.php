@@ -18,6 +18,7 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
     <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/stage.css">
+    <script>document.documentElement.classList.add('js')</script>
     <?php foreach ($pageScripts ?? [] as $navSrc): ?>
         <script src="<?= e($navSrc) ?>" defer></script>
     <?php endforeach; ?>

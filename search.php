@@ -97,6 +97,7 @@ $minLabel = $min > 0 ? rtrim(rtrim(number_format($min, 1), '0'), '.') . ' or hig
 $cross = '<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 $title = $term !== '' ? 'Search: ' . $term : 'Search dogs';
+$pageScripts = ['assets/search.js'];
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="wrap page finder-page">
