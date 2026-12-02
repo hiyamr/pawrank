@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/greeters.php';
 
 if (current_user() !== null) {
     header('Location: index.php');
@@ -50,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $title = 'Sign in';
+$pageScripts = ['assets/auth.js'];
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="wrap page account-page">
@@ -69,5 +71,6 @@ require __DIR__ . '/includes/header.php';
     </form>
     <p class="switch">New to PawRank? <a href="register.php">Create account</a></p>
     </div>
+    <?= greeters(5) ?>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/greeters.php';
 
 if (current_user() !== null) {
     header('Location: index.php');
@@ -38,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $title = 'Create account';
+$pageScripts = ['assets/auth.js'];
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="wrap page account-page">
@@ -60,5 +62,6 @@ require __DIR__ . '/includes/header.php';
     </form>
     <p class="switch">Already have an account? <a href="login.php">Sign in</a></p>
     </div>
+    <?= greeters(4) ?>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>

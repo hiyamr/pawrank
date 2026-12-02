@@ -28,6 +28,9 @@ require __DIR__ . '/includes/header.php';
                     <?php foreach ($podium as $i => $dog): ?>
                         <li class="act act-<?= $i + 1 ?>">
                             <span class="beam" aria-hidden="true"></span>
+                            <?php if ($i === 0): // shown only during the build-up before the winner appears ?>
+                                <p class="teaser" aria-hidden="true">And the winner is</p>
+                            <?php endif; ?>
                             <div class="act-text">
                                 <?php if ($i === 0): ?><em class="winner-tag">The winner</em><?php endif; ?>
                                 <strong><?= e($dog['dog']) ?></strong>
@@ -35,10 +38,19 @@ require __DIR__ . '/includes/header.php';
                                 <b><?= score($dog['average']) ?></b>
                             </div>
                                                         <?= dog_inline($dog['breed']) ?>
+                            <?php if ($i === 0): // the winner's barks, popping up around it once it has been announced ?>
+                                <span class="barks" aria-hidden="true"><i>Woof!</i><i>Arf!</i><i>Woof woof!</i><i>Ruff!</i></span>
+                            <?php endif; ?>
                             <span class="riser" aria-hidden="true"></span>
                         </li>
                     <?php endforeach; ?>
                 </ol>
+                <?php // 18 pieces of confetti. The sums spread them out and stagger them, so they look scattered without random numbers. ?>
+                <div class="confetti" aria-hidden="true">
+                    <?php foreach (range(0, 17) as $k): ?>
+                        <i style="--x: <?= 30 + ($k * 37) % 40 ?>; --w: <?= ($k * 53) % 600 ?>ms; --d: <?= 1500 + ($k * 211) % 1100 ?>ms; --c: <?= ['#c9283a', '#3f74d1', '#e2ae1c', '#2b7a4b', '#f6f1e6'][$k % 5] ?>; --r: <?= 200 + ($k * 97) % 500 ?>deg"></i>
+                    <?php endforeach; ?>
+                </div>
             </div>
         <?php endif; ?>
     </section>
