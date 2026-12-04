@@ -13,6 +13,9 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
     <meta name="theme-color" content="#0a3035">
     <meta name="color-scheme" content="dark">
     <title><?= e($title) ?> | PawRank</title>
+<?php if (defined('PAWRANK_BASE')): // set by 404.php for wrong addresses inside a folder ?>
+    <base href="<?= e(PAWRANK_BASE) ?>">
+<?php endif; ?>
     <link rel="icon" href="assets/rosette.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
