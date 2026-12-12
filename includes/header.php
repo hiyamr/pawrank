@@ -39,6 +39,10 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
             <a class="nav-link" href="index.php"<?= $navCurrent('index.php') ?>>Leaderboard</a>
             <a class="nav-link" href="search.php"<?= $navCurrent('search.php') ?>>Search</a>
             <?php if ($navUser !== null): ?>
+                <?php [$navHome, $navLabel] = role_home($_SESSION['role'] ?? ''); ?>
+                <?php if ($navHome !== 'index.php'): ?>
+                    <a class="nav-link" href="<?= e($navHome) ?>"<?= $navCurrent($navHome) ?>><?= e($navLabel) ?></a>
+                <?php endif; ?>
                 <form class="account" method="post" action="logout.php">
                     <span class="who">Signed in as <strong><?= e($navUser) ?></strong></span>
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">

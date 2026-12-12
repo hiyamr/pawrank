@@ -27,23 +27,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_valid()) {
         $error = 'This form expired. Enter your details again.';
     } else {
-        $account = null;
-        try {
-            $stmt = db()->prepare('SELECT username, password_hash FROM users WHERE username = :username');
-            $stmt->execute([':username' => $username]);
-            $account = $stmt->fetch() ?: null;
-        } catch (PDOException $e) {
-            // No users table yet means no account can match; anything else is a real fault.
-            if ($e->getCode() !== '42S02') {
-                throw $e;
-            }
-        }
+        ensure_users_table(db());
+        $stmt = db()->prepare('SELECT username, password_hash, role FROM users WHERE username = :username');
+        $stmt->execute([':username' => $username]);
+        $account = $stmt->fetch() ?: null;
 
         if (password_verify($password, $account['password_hash'] ?? DUMMY_HASH) && $account !== null) {
             session_regenerate_id(true);
             $_SESSION['user'] = $account['username'];
+            $_SESSION['role'] = $account['role'];
             unset($_SESSION['csrf']);
-            header('Location: index.php');
+            header('Location: ' . role_home($account['role'])[0]);
             exit;
         }
         $error = 'That username and password do not match. Check both and try again.';

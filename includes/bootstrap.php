@@ -49,6 +49,15 @@ function csrf_valid(): bool
     return is_string($sent) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $sent);
 }
 
+// The page each role works from, for the header and for after sign-in.
+function role_home(string $role): array
+{
+    return match ($role) {
+        'owner' => ['my-dogs.php', 'My dogs'],
+        default => ['index.php', 'Leaderboard'],
+    };
+}
+
 // Show a short message page (errors, not-found) and stop.
 function render_message(int $status, string $heading, string $message): never
 {
