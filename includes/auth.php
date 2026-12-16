@@ -11,6 +11,7 @@ const ROLES = ['owner' => 'Owner', 'judge' => 'Judge', 'admin' => 'Admin'];
 // One account per role for trying the site out; their passwords are given in the report.
 // The judge is Yasmine Miller (judge 25) and the owner is Dominic Stewart (owner 1).
 const DEMO_ACCOUNTS = [
+    ['demo_admin', 'admin', null, null, '$2y$10$jVw.7NnHtATRncLl/pgFu.ff3NrKH7Mnva7JHS3/4FRi9e1hlmOUK'],
     ['demo_judge', 'judge', null, 25, '$2y$10$wKzDV1No1nUn26QbwDy77OEigF0A6ol/NifZuD/aXgUi/WiIixbKu'],
     ['demo_owner', 'owner', 1, null, '$2y$10$dOYPTvute/ccBPyrC4c/guo3yN.RhlbrfBNaxd3RlR0bOkg1Yl62u'],
 ];

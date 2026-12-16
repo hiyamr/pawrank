@@ -392,3 +392,25 @@
     /* Tails speed up once every box is filled in properly. */
     .account-page:has(form:valid) .greeter .tail { animation-duration: 240ms; }
 }
+
+/* Owner, judge and admin pages: plain working tables and forms on the backdrop. */
+.manage-page h2 { margin-top: 32px; font-size: 1.5rem; }
+.manage-table { width: 100%; }
+.manage-table th[scope="row"] { font-weight: 600; }
+.manage-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.manage-table td, .manage-table th { padding-block: 10px; vertical-align: middle; }
+.manage-page select, .manage-page input[type="number"] {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--ink-2);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+}
+.manage-page select:focus-visible, .manage-page input[type="number"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.manage-page input[type="number"] { width: 5.5em; text-align: right; }
+.inline-form { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0; }
+.manage-form { max-width: 26rem; }
+.manage-form select { width: 100%; margin-top: 8px; }
+.chip--on { background: var(--gold); color: #1d2a12; }

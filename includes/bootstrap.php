@@ -55,6 +55,7 @@ function role_home(string $role): array
     return match ($role) {
         'owner' => ['my-dogs.php', 'My dogs'],
         'judge' => ['judging.php', 'Judging'],
+        'admin' => ['admin.php', 'Admin'],
         default => ['index.php', 'Leaderboard'],
     };
 }
