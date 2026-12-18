@@ -9,3 +9,6 @@
 *.log
 /tmp/
 sess_*
+
+# Submission files built from this folder
+/submission/
