@@ -60,6 +60,13 @@ function role_home(string $role): array
     };
 }
 
+// Adds the file's change time to its link, so browsers fetch the new copy after an update.
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . '/' . $path;
+    return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
+}
+
 // Show a short message page (errors, not-found) and stop.
 function render_message(int $status, string $heading, string $message): never
 {

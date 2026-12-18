@@ -19,13 +19,13 @@ $navCurrent = fn(string $file): string => $navScript === $file ? ' aria-current=
     <link rel="icon" href="assets/rosette.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="assets/stage.css">
+    <link rel="stylesheet" href="<?= e(asset('assets/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('assets/stage.css')) ?>">
     <?php // Flags that scripting is on, so content is only hidden for an entrance when a script can show it again. ?>
         <script>document.documentElement.classList.add('js')</script>
-    <script src="assets/motion.js" defer></script>
+    <script src="<?= e(asset('assets/motion.js')) ?>" defer></script>
     <?php foreach ($pageScripts ?? [] as $navSrc): ?>
-        <script src="<?= e($navSrc) ?>" defer></script>
+        <script src="<?= e(asset($navSrc)) ?>" defer></script>
     <?php endforeach; ?>
 </head>
 <body class="on-stage">
