@@ -399,18 +399,39 @@
 .manage-table th[scope="row"] { font-weight: 600; }
 .manage-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .manage-table td, .manage-table th { padding-block: 10px; vertical-align: middle; }
-.manage-page select, .manage-page input[type="number"] {
-    min-height: 40px;
-    padding: 6px 10px;
-    border: 1px solid var(--ink-2);
-    border-radius: 8px;
-    background: var(--field);
-    color: var(--ink);
-    font: inherit;
+/* Fields on these pages match the sign-in form: pale, rounded, with a gold edge on hover and focus. */
+.manage-page .field input,
+.manage-page select,
+.manage-page input[type="number"] {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #f6f1e6;
+    color: #14262a;
+    font: 500 1rem/1.2 var(--sans);
+    caret-color: #0a3035;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.28);
+    transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
 }
-.manage-page select:focus-visible, .manage-page input[type="number"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.manage-page input[type="number"] { width: 5.5em; text-align: right; }
+.manage-page .field input:hover, .manage-page select:hover, .manage-page input[type="number"]:hover { border-color: rgb(255 233 168 / 0.7); }
+.manage-page .field input:focus-visible, .manage-page select:focus-visible, .manage-page input[type="number"]:focus-visible { background: #fffdf6; outline: 3px solid var(--gold); outline-offset: 2px; }
+.manage-page .has-error input, .manage-page select[aria-invalid="true"] { border-color: #ff8f9c; }
+/* The browser's own arrow is replaced by a drawn chevron in the same dark ink. */
+.manage-page select {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314262a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+.manage-page select optgroup, .manage-page select option { color: #14262a; background: #fffdf6; }
+/* Scores are typed, so the tiny browser spin buttons are hidden. */
+.manage-page input[type="number"] { width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.manage-page input[type="number"]::-webkit-inner-spin-button, .manage-page input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.manage-form .field input, .manage-form select { width: 100%; min-height: 52px; margin-top: 6px; font-size: 1.0625rem; }
+.manage-page .inline-form .button { min-height: 44px; border-radius: 10px; }
 .inline-form { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0; }
 .manage-form { max-width: 26rem; }
-.manage-form select { width: 100%; margin-top: 8px; }
 .chip--on { background: var(--gold); color: #1d2a12; }
